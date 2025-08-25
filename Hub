@@ -1,0 +1,36 @@
+--// Simple Grow a Garden Script Hub
+-- UI Example
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local ButtonFreeze = Instance.new("TextButton")
+
+ScreenGui.Parent = game:GetService("CoreGui")
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(25,25,25)
+Frame.Size = UDim2.new(0,200,0,100)
+Frame.Position = UDim2.new(0.5,-100,0.5,-50)
+
+ButtonFreeze.Parent = Frame
+ButtonFreeze.Text = "Freeze Pets"
+ButtonFreeze.Size = UDim2.new(1,0,0,30)
+ButtonFreeze.BackgroundColor3 = Color3.fromRGB(50,50,50)
+
+--// Function Placeholder
+local frozen = false
+ButtonFreeze.MouseButton1Click:Connect(function()
+    frozen = not frozen
+    ButtonFreeze.Text = frozen and "Unfreeze Pets" or "Freeze Pets"
+    if frozen then
+        for _, pet in pairs(workspace.Pets:GetChildren()) do
+            if pet:IsA("Model") and pet:FindFirstChild("HumanoidRootPart") then
+                pet.HumanoidRootPart.Anchored = true
+            end
+        end
+    else
+        for _, pet in pairs(workspace.Pets:GetChildren()) do
+            if pet:IsA("Model") and pet:FindFirstChild("HumanoidRootPart") then
+                pet.HumanoidRootPart.Anchored = false
+            end
+        end
+    end
+end)
